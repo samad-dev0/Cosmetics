@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.name }} - Cosmetologue Rody</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="shortcut icon" href="{% static 'images/rody logo.png' %}">
+</head>
+<body>
+    <div class="le_dashboard">
+        <div>
+            <div class="premier_en_tete">
+                <p><img src="{% static 'images/decroissant.png' %}" alt=""> 40% de reduction sur vos achat </p>
+                <p><img src="{% static 'images/prime.png' %}" alt="">  Decouvrez nos bonus et nos promotion</p>
+                <p><img src="{% static 'images/telephoner.png' %}" alt="">  Contact: +22891306869</p>
+                <p><img src="{% static 'images/livraison-rapide.png' %}" alt="">  Livraison gratuite</p>
+            </div>
+            <div class="deuxieme_en_tete">
+                <p><a href="{% url 'index' %}"><img src="{% static 'images/logo de rody.png' %}" alt=""></a></p>
+                <ul>
+                    <li><a href="{% url 'index' %}">Accueil</a></li>
+                    <li><a href="{% url 'category_detail' slug='kit-bebe' %}">Kit_Bébé</a></li>
+                    <li><a href="{% url 'category_detail' slug='soin-visage' %}">Soin_Vissage</a></li>
+                    <li><a href="" class="menu-toggle" style="display: flex;">Soin_Corps<img src="{% static 'images/fleche.png'  %}" alt="" style="height: 13px;margin-left: 7px;"></a>
+                        <div class="sub1" id="soin-corps-submenu" style="display: none;">
+                            <ul>
+                                <li><a href="{% url 'category_detail' slug='lait' %}">Lait</a></li>
+                                <li><a href="{% url 'category_detail' slug='creme' %}">Creme</a></li>
+                                <li><a href="{% url 'category_detail' slug='huile' %}">Huile</a></li>
+                                <li><a href="{% url 'category_detail' slug='tube' %}">Tube</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="{% url 'category_detail' slug='soin-cheveux' %}">Soin_Cheveux</a></li>
+                    <li><a href="{% url 'category_detail' slug='powder' %}">Powder</a></li>
+                    <li><a href="" class="menu-toggle" style="display: flex;">Parfun<img src="{% static 'images/fleche.png'  %}" alt="" style="height: 13px;margin-left: 7px;"></a>
+                        <div class="sub1" id="parfum-submenu" style="display: none;">
+                            <ul>
+                                <li><a href="{% url 'category_detail' slug='parfum-homme' %}">Parfum_Homme</a></li>
+                                <li><a href="{% url 'category_detail' slug='parfum-femme' %}">Parfum_Femme</a></li>
+                                <li><a href="{% url 'category_detail' slug='parfum-bebe' %}">Parfum_Bebe</a></li>
+                                <li><a href="{% url 'category_detail' slug='parfum-douche' %}">Parfum_Douche</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="" class="menu-toggle" style="display: flex;">A_propos<img src="{% static 'images/fleche.png'  %}" alt="" style="height: 13px;margin-left: 7px;"></a>
+                        <div class="sub1" id="apropos-submenu" style="display: none;">
+                            <ul>
+                                <li><a href="">Boutique</a></li>
+                                <li><a href="">Nos_Offre</a></li>
+                                <li><a href="">Promotions</a></li>
+                                <li><a href="">Bonus</a></li>
+                                <li><a href="">Nos_Service</a></li>
+                                <li><a href="">Nos_Partenaire</a></li>
+                                <li><a href="">Contact</a></li>
+                                <li><a href="">Aide</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+                <h6> <img src="{% static 'images/verifier.png' %}" alt="">Commndez ici</h6>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page de détail de l'article -->
+    <div class="article-detail-page">
+        <div class="article-detail-container">
+            <div class="article-detail-main">
+                <div class="article-detail-image">
+                    <img src="{{ article.image.url }}" alt="{{ article.name }}" id="main-product-image">
+                </div>
+                <div class="article-detail-content">
+                    <h1 class="article-detail-name">{{ article.name }}</h1>
+                    <div class="article-detail-description">
+                        <h3>Informations du produit</h3>
+                        <p>{{ article.description }}</p>
+                    </div>
+                    
+                    <form id="order-form" class="order-form">
+                        <div class="form-group">
+                            <label for="size">Sélectionnez la taille:</label>
+                            <select id="size" name="size" class="form-control" required>
+                                <option value="">-- Choisir une taille --</option>
+                                {% if article.has_petit %}
+                                    <option value="petit" data-prix-unitaire="{{ article.prix_unitaire_petit|default:'' }}" 
+                                            data-prix-paquet="{{ article.prix_paquet_petit|default:'' }}" 
+                                            data-prix-carton="{{ article.prix_carton_petit|default:'' }}">Petit</option>
+                                {% endif %}
+                                {% if article.has_moyen %}
+                                    <option value="moyen" data-prix-unitaire="{{ article.prix_unitaire_moyen|default:'' }}" 
+                                            data-prix-paquet="{{ article.prix_paquet_moyen|default:'' }}" 
+                                            data-prix-carton="{{ article.prix_carton_moyen|default:'' }}">Moyen</option>
+                                {% endif %}
+                                {% if article.has_grand %}
+                                    <option value="grand" data-prix-unitaire="{{ article.prix_unitaire_grand|default:'' }}" 
+                                            data-prix-paquet="{{ article.prix_paquet_grand|default:'' }}" 
+                                            data-prix-carton="{{ article.prix_carton_grand|default:'' }}">Grand</option>
+                                {% endif %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purchase-type">Type d'achat:</label>
+                            <select id="purchase-type" name="purchase_type" class="form-control" required>
+                                <option value="">-- Choisir un type --</option>
+                                <option value="unitaire">Unitaire</option>
+                                <option value="paquet">Paquet</option>
+                                <option value="carton">Carton</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Nombre d'articles:</label>
+                            <input type="number" id="quantity" name="quantity" class="form-control" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Votre numéro de téléphone:</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+228XXXXXXXX" required>
+                        </div>
+
+                        <div class="price-display" id="price-display" style="display: none;">
+                            <strong>Prix unitaire: <span id="price-value"></span> CFA</strong>
+                        </div>
+
+                        <button type="submit" class="btn-submit-order">Ajouter au panier et commander</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="final">
+        <div class="fin_1">
+            <div class="fin_menu">
+                <div>
+                    <a href="">A_PROPOS DE RODY</a>
+                    <p>NOTRE HISTORIQUES</p>
+                    <p>NOS KIT_BEBE</p>
+                </div>
+                <div>
+                    <a href="">ACHETER EN LIGNE</a>
+                    <p>MON COMPTE</p>
+                    <p>PAIEMENT EN LIGNE</p>
+                </div>
+                <div>
+                    <a href="">BESOIN D'AIDE</a>
+                    <P>SUIVRE MA COMMANDE</P>
+                    <P>FAQ</P>
+                </div>
+                <div>
+                    <a href="">NOTRE BOUTIQUES</a>
+                    <p>TROUVER UNE BOUTIQUE</p>
+                    <p>RODY BOUTIQUE</p>
+                </div>
+                <div>
+                    <a href="">CONDITION ET POLITIQUE</a>
+                    <p>POLITIQUE ET CONFIDENTIALITE</p>
+                    <p>CONDITION D'ACCHATS</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggles = document.querySelectorAll('.menu-toggle');
+            
+            menuToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const parentLi = this.parentElement;
+                    const submenu = parentLi.querySelector('.sub1');
+                    
+                    if (submenu) {
+                        document.querySelectorAll('.sub1').forEach(menu => {
+                            if (menu !== submenu) {
+                                menu.style.display = 'none';
+                            }
+                        });
+                        
+                        if (submenu.style.display === 'none' || submenu.style.display === '') {
+                            submenu.style.display = 'block';
+                        } else {
+                            submenu.style.display = 'none';
+                        }
+                    }
+                });
+            });
+
+            // Gestion du formulaire de commande
+            const sizeSelect = document.getElementById('size');
+            const purchaseTypeSelect = document.getElementById('purchase-type');
+            const priceDisplay = document.getElementById('price-display');
+            const priceValue = document.getElementById('price-value');
+            const orderForm = document.getElementById('order-form');
+
+            function updatePrice() {
+                const selectedSize = sizeSelect.options[sizeSelect.selectedIndex];
+                const purchaseType = purchaseTypeSelect.value;
+                
+                if (selectedSize.value && purchaseType) {
+                    let price = '';
+                    if (purchaseType === 'unitaire') {
+                        price = selectedSize.getAttribute('data-prix-unitaire');
+                    } else if (purchaseType === 'paquet') {
+                        price = selectedSize.getAttribute('data-prix-paquet');
+                    } else if (purchaseType === 'carton') {
+                        price = selectedSize.getAttribute('data-prix-carton');
+                    }
+                    
+                    if (price) {
+                        priceValue.textContent = parseFloat(price).toLocaleString('fr-FR');
+                        priceDisplay.style.display = 'block';
+                    } else {
+                        priceDisplay.style.display = 'none';
+                    }
+                } else {
+                    priceDisplay.style.display = 'none';
+                }
+            }
+
+            sizeSelect.addEventListener('change', updatePrice);
+            purchaseTypeSelect.addEventListener('change', updatePrice);
+
+            // Soumission du formulaire
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const size = sizeSelect.value;
+                const purchaseType = purchaseTypeSelect.value;
+                const quantity = document.getElementById('quantity').value;
+                const phone = document.getElementById('phone').value;
+                const articleName = '{{ article.name }}';
+                
+                if (!size || !purchaseType || !quantity || !phone) {
+                    alert('Veuillez remplir tous les champs');
+                    return;
+                }
+
+                // Créer le message WhatsApp
+                const sizeLabels = {
+                    'petit': 'Petit',
+                    'moyen': 'Moyen',
+                    'grand': 'Grand'
+                };
+                
+                const typeLabels = {
+                    'unitaire': 'Unitaire',
+                    'paquet': 'Paquet',
+                    'carton': 'Carton'
+                };
+
+                const message = `Bonjour, je souhaite commander:\n\n` +
+                    `Article: ${articleName}\n` +
+                    `Taille: ${sizeLabels[size]}\n` +
+                    `Type d'achat: ${typeLabels[purchaseType]}\n` +
+                    `Quantité: ${quantity}\n` +
+                    `Numéro de téléphone: ${phone}`;
+
+                const whatsappNumber = '22891306869';
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
+
+
